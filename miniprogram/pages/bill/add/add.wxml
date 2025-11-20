@@ -1,0 +1,104 @@
+<!--pages/bill/add/add.wxml-->
+<view class="container">
+  <view class="card">
+    <view style="font-size: 32rpx; font-weight: bold; margin-bottom: 30rpx;">记一笔</view>
+    
+    <!-- 金额 -->
+    <view style="margin-bottom: 30rpx;">
+      <view style="font-size: 28rpx; margin-bottom: 15rpx; color: #333;">金额 *</view>
+      <input 
+        type="digit"
+        placeholder="0.00" 
+        value="{{amount}}"
+        bindinput="onAmountInput"
+        style="border: 1rpx solid #ddd; border-radius: 8rpx; padding: 20rpx; font-size: 36rpx; font-weight: bold;"
+      />
+    </view>
+
+    <!-- 分类 -->
+    <view style="margin-bottom: 30rpx;">
+      <view style="font-size: 28rpx; margin-bottom: 15rpx; color: #333;">分类</view>
+      <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view style="border: 1rpx solid #ddd; border-radius: 8rpx; padding: 20rpx; font-size: 28rpx;">
+          {{category}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 日期 -->
+    <view style="margin-bottom: 30rpx;">
+      <view style="font-size: 28rpx; margin-bottom: 15rpx; color: #333;">支出日期</view>
+      <picker mode="date" value="{{expenseDate}}" bindchange="onDateChange">
+        <view style="border: 1rpx solid #ddd; border-radius: 8rpx; padding: 20rpx; font-size: 28rpx;">
+          {{expenseDate}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 分摊方式 -->
+    <view style="margin-bottom: 30rpx;">
+      <view style="font-size: 28rpx; margin-bottom: 15rpx; color: #333;">分摊方式</view>
+      <radio-group bindchange="onSplitTypeChange">
+        <label style="display: block; padding: 15rpx 0;">
+          <radio value="equal" checked="{{splitType === 'equal'}}" /> 均摊
+        </label>
+        <label style="display: block; padding: 15rpx 0;">
+          <radio value="by_head" checked="{{splitType === 'by_head'}}" /> 按人头
+        </label>
+        <label style="display: block; padding: 15rpx 0;">
+          <radio value="specific" checked="{{splitType === 'specific'}}" /> 指定成员
+        </label>
+      </radio-group>
+    </view>
+
+    <!-- 参与成员 -->
+    <view style="margin-bottom: 30rpx;">
+      <view style="font-size: 28rpx; margin-bottom: 15rpx; color: #333;">参与成员</view>
+      <view wx:for="{{participants}}" wx:key="user_id" 
+            style="padding: 20rpx; border: 1rpx solid #ddd; border-radius: 8rpx; margin-bottom: 15rpx;"
+            bindtap="toggleParticipant"
+            data-index="{{index}}">
+        <view class="flex-between">
+          <text style="font-size: 28rpx;">{{item.nickname}}</text>
+          <text class="{{item.selected ? 'text-primary' : 'text-secondary'}}">
+            {{item.selected ? '✓' : ''}}
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 小票照片 -->
+    <view style="margin-bottom: 30rpx;">
+      <view style="font-size: 28rpx; margin-bottom: 15rpx; color: #333;">小票照片（可选）</view>
+      <view class="flex" style="flex-wrap: wrap;">
+        <view wx:for="{{receipts}}" wx:key="index" style="position: relative; margin-right: 20rpx; margin-bottom: 20rpx;">
+          <image src="{{item}}" style="width: 150rpx; height: 150rpx; border-radius: 8rpx;" mode="aspectFill"></image>
+          <view style="position: absolute; top: -10rpx; right: -10rpx; width: 40rpx; height: 40rpx; background: #ff4444; border-radius: 50%; text-align: center; line-height: 40rpx; color: #fff; font-size: 24rpx;"
+                bindtap="removeReceipt"
+                data-index="{{index}}">×</view>
+        </view>
+        <view wx:if="{{receipts.length < 3}}" 
+              style="width: 150rpx; height: 150rpx; border: 2rpx dashed #ddd; border-radius: 8rpx; display: flex; align-items: center; justify-content: center;"
+              bindtap="uploadReceipt">
+          <text style="font-size: 60rpx; color: #999;">+</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 备注 -->
+    <view style="margin-bottom: 30rpx;">
+      <view style="font-size: 28rpx; margin-bottom: 15rpx; color: #333;">备注</view>
+      <textarea 
+        placeholder="添加备注信息" 
+        value="{{note}}"
+        bindinput="onNoteInput"
+        style="border: 1rpx solid #ddd; border-radius: 8rpx; padding: 20rpx; font-size: 28rpx; min-height: 150rpx;"
+      />
+    </view>
+
+    <button class="btn-primary" bindtap="submitBill" style="width: 100%; margin-top: 40rpx;">
+      提交
+    </button>
+  </view>
+</view>
+

@@ -1,0 +1,98 @@
+<!--pages/settlement/settlement.wxml-->
+<view class="container">
+  <!-- 债务看板 -->
+  <view class="card">
+    <view style="font-size: 32rpx; font-weight: bold; margin-bottom: 30rpx;">我的债务</view>
+    <view class="flex-between" style="padding: 30rpx 0;">
+      <view class="flex-column" style="flex: 1; align-items: center;">
+        <text class="text-secondary" style="font-size: 24rpx; margin-bottom: 15rpx;">应收</text>
+        <text class="text-success" style="font-size: 56rpx; font-weight: bold;">
+          ¥{{dashboard.receivable.toFixed(2)}}
+        </text>
+      </view>
+      <view style="width: 2rpx; background: #eee; margin: 0 30rpx;"></view>
+      <view class="flex-column" style="flex: 1; align-items: center;">
+        <text class="text-secondary" style="font-size: 24rpx; margin-bottom: 15rpx;">应付</text>
+        <text class="text-danger" style="font-size: 56rpx; font-weight: bold;">
+          ¥{{dashboard.payable.toFixed(2)}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 债务明细 -->
+  <view class="card" wx:if="{{dashboard.details.length > 0}}">
+    <view style="font-size: 32rpx; font-weight: bold; margin-bottom: 20rpx;">债务明细</view>
+    <view wx:for="{{dashboard.details}}" wx:key="user_id" 
+          style="padding: 20rpx 0; border-bottom: 1rpx solid #eee;">
+      <view class="flex-between">
+        <view class="flex" style="align-items: center;">
+          <image wx:if="{{item.avatar}}" src="{{item.avatar}}" 
+                 style="width: 60rpx; height: 60rpx; border-radius: 50%; margin-right: 20rpx;"></image>
+          <view>
+            <text style="font-size: 28rpx;">{{item.nickname}}</text>
+            <view class="text-secondary" style="font-size: 24rpx; margin-top: 5rpx;">
+              {{item.type === 'receivable' ? '欠我' : '我欠'}}
+            </view>
+          </view>
+        </view>
+        <text class="{{item.type === 'receivable' ? 'text-success' : 'text-danger'}}" 
+              style="font-size: 32rpx; font-weight: bold;">
+          {{item.type === 'receivable' ? '+' : '-'}}¥{{item.amount.toFixed(2)}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最优结算方案 -->
+  <view class="card" wx:if="{{optimizePlan.transactions.length > 0}}">
+    <view style="font-size: 32rpx; font-weight: bold; margin-bottom: 20rpx;">
+      最优结算方案
+      <text class="text-secondary" style="font-size: 24rpx; font-weight: normal;">
+        ({{optimizePlan.total_count}}笔转账)
+      </text>
+    </view>
+    <view wx:for="{{optimizePlan.transactions}}" wx:key="index" 
+          style="padding: 25rpx; background: #f8f9fa; border-radius: 12rpx; margin-bottom: 20rpx;">
+      <view class="flex-between" style="align-items: center;">
+        <view class="flex" style="align-items: center; flex: 1;">
+          <view class="flex-column" style="align-items: center; flex: 1;">
+            <image wx:if="{{item.from.avatar}}" src="{{item.from.avatar}}" 
+                   style="width: 50rpx; height: 50rpx; border-radius: 50%; margin-bottom: 10rpx;"></image>
+            <text style="font-size: 24rpx; color: #666;">{{item.from.nickname}}</text>
+          </view>
+          <view style="margin: 0 20rpx;">
+            <text style="font-size: 32rpx; color: #4A90E2;">→</text>
+          </view>
+          <view class="flex-column" style="align-items: center; flex: 1;">
+            <image wx:if="{{item.to.avatar}}" src="{{item.to.avatar}}" 
+                   style="width: 50rpx; height: 50rpx; border-radius: 50%; margin-bottom: 10rpx;"></image>
+            <text style="font-size: 24rpx; color: #666;">{{item.to.nickname}}</text>
+          </view>
+        </view>
+        <view style="margin-left: 20rpx;">
+          <text style="font-size: 36rpx; font-weight: bold; color: #FF6B6B;">
+            ¥{{item.amount.toFixed(2)}}
+          </text>
+        </view>
+      </view>
+      <button wx:if="{{item.from.user_id === userInfo.user_id}}" 
+              class="btn-primary" 
+              style="width: 100%; margin-top: 20rpx; padding: 15rpx; font-size: 24rpx;"
+              bindtap="markRepay"
+              data-from="{{item.from.user_id}}"
+              data-to="{{item.to}}"
+              data-amount="{{item.amount}}">
+        标记还款
+      </button>
+    </view>
+  </view>
+
+  <view wx:if="{{optimizePlan.transactions.length === 0 && dashboard.receivable === 0 && dashboard.payable === 0}}" 
+        class="card">
+    <view class="flex-center" style="padding: 60rpx 0;">
+      <text class="text-secondary">暂无债务</text>
+    </view>
+  </view>
+</view>
+

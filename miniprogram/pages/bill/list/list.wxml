@@ -1,0 +1,46 @@
+<!--pages/bill/list/list.wxml-->
+<view class="container">
+  <view class="card">
+    <view class="flex-between" style="margin-bottom: 20rpx;">
+      <view style="font-size: 32rpx; font-weight: bold;">账单列表</view>
+      <button class="btn-primary" bindtap="addBill" style="padding: 10rpx 20rpx; font-size: 24rpx;">+ 记账</button>
+    </view>
+  </view>
+
+  <view wx:if="{{bills.length === 0}}" class="card">
+    <view class="flex-center" style="padding: 60rpx 0;">
+      <text class="text-secondary">暂无账单</text>
+    </view>
+  </view>
+
+  <view wx:for="{{bills}}" wx:key="bill_id" class="card" bindtap="viewBillDetail" data-id="{{item.bill_id}}">
+    <view class="flex-between">
+      <view style="flex: 1;">
+        <view style="font-size: 32rpx; font-weight: bold; margin-bottom: 10rpx;">{{item.category}}</view>
+        <view class="text-secondary" style="font-size: 24rpx; margin-bottom: 5rpx;">
+          {{item.payer_nickname}} · {{item.expense_date}}
+        </view>
+        <view class="text-secondary" style="font-size: 24rpx;" wx:if="{{item.note}}">
+          {{item.note}}
+        </view>
+      </view>
+      <view style="text-align: right;">
+        <text style="font-size: 40rpx; font-weight: bold; color: #FF6B6B;">
+          ¥{{item.amount.toFixed(2)}}
+        </text>
+        <view class="text-secondary" style="font-size: 24rpx; margin-top: 5rpx;">
+          {{item.split_type === 'equal' ? '均摊' : item.split_type === 'by_head' ? '按人头' : '其他'}}
+        </view>
+      </view>
+    </view>
+    
+    <!-- 分摊明细 -->
+    <view style="margin-top: 20rpx; padding-top: 20rpx; border-top: 1rpx solid #eee;">
+      <view wx:for="{{item.split_details}}" wx:key="user_id" 
+            style="font-size: 24rpx; color: #666; margin-bottom: 5rpx;">
+        {{item.nickname || '成员'}}: ¥{{item.amount.toFixed(2)}}
+      </view>
+    </view>
+  </view>
+</view>
+

@@ -1,0 +1,46 @@
+<!--pages/travel/detail/detail.wxml-->
+<view class="container">
+  <view class="card">
+    <view style="font-size: 36rpx; font-weight: bold; margin-bottom: 20rpx;">{{travel.name}}</view>
+    <view class="text-secondary" style="font-size: 28rpx; margin-bottom: 10rpx;">
+      {{travel.destination || '未设置目的地'}}
+    </view>
+    <view class="text-secondary" style="font-size: 24rpx;">
+      {{travel.start_date}} ~ {{travel.end_date || '进行中'}}
+    </view>
+  </view>
+
+  <!-- 邀请码 -->
+  <view class="card">
+    <view style="font-size: 32rpx; font-weight: bold; margin-bottom: 20rpx;">邀请码</view>
+    <view class="flex-between">
+      <text style="font-size: 48rpx; font-weight: bold; letter-spacing: 10rpx; color: #4A90E2;">
+        {{inviteCode}}
+      </text>
+      <button class="btn-primary" bindtap="copyInviteCode" 
+              style="padding: 15rpx 30rpx; font-size: 24rpx;">复制</button>
+    </view>
+    <view class="text-secondary" style="font-size: 24rpx; margin-top: 15rpx;">
+      分享给好友，输入邀请码即可加入
+    </view>
+  </view>
+
+  <!-- 成员列表 -->
+  <view class="card">
+    <view style="font-size: 32rpx; font-weight: bold; margin-bottom: 20rpx;">成员 ({{members.length}})</view>
+    <view wx:for="{{members}}" wx:key="user_id" 
+          style="padding: 20rpx 0; border-bottom: 1rpx solid #eee;">
+      <view class="flex" style="align-items: center;">
+        <image wx:if="{{item.avatar}}" src="{{item.avatar}}" 
+               style="width: 80rpx; height: 80rpx; border-radius: 50%; margin-right: 20rpx;"></image>
+        <view style="flex: 1;">
+          <text style="font-size: 28rpx;">{{item.nickname || item.member_nickname}}</text>
+          <view class="text-secondary" style="font-size: 24rpx; margin-top: 5rpx;">
+            {{item.role === 'creator' ? '创建者' : '成员'}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+

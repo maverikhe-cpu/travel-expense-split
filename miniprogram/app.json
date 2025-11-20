@@ -1,0 +1,22 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/travel/create/create",
+    "pages/travel/detail/detail",
+    "pages/bill/add/add",
+    "pages/bill/list/list",
+    "pages/settlement/settlement",
+    "pages/profile/profile",
+    "pages/travel/list/list"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4A90E2",
+    "navigationBarTitleText": "旅行费用分摊",
+    "navigationBarTextStyle": "white",
+    "enablePullDownRefresh": true
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
+

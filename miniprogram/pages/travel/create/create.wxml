@@ -1,0 +1,61 @@
+<!--pages/travel/create/create.wxml-->
+<view class="container">
+  <view class="card">
+    <view style="font-size: 32rpx; font-weight: bold; margin-bottom: 30rpx;">创建旅行团</view>
+    
+    <view style="margin-bottom: 30rpx;">
+      <view style="font-size: 28rpx; margin-bottom: 15rpx; color: #333;">旅行团名称 *</view>
+      <input 
+        placeholder="例如：2024年春节旅行" 
+        value="{{name}}"
+        bindinput="onNameInput"
+        maxlength="30"
+        style="border: 1rpx solid #ddd; border-radius: 8rpx; padding: 20rpx; font-size: 28rpx;"
+      />
+    </view>
+
+    <view style="margin-bottom: 30rpx;">
+      <view style="font-size: 28rpx; margin-bottom: 15rpx; color: #333;">目的地</view>
+      <input 
+        placeholder="例如：云南大理" 
+        value="{{destination}}"
+        bindinput="onDestinationInput"
+        style="border: 1rpx solid #ddd; border-radius: 8rpx; padding: 20rpx; font-size: 28rpx;"
+      />
+    </view>
+
+    <view style="margin-bottom: 30rpx;">
+      <view style="font-size: 28rpx; margin-bottom: 15rpx; color: #333;">开始日期</view>
+      <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+        <view style="border: 1rpx solid #ddd; border-radius: 8rpx; padding: 20rpx; font-size: 28rpx;">
+          {{startDate || '选择日期'}}
+        </view>
+      </picker>
+    </view>
+
+    <view style="margin-bottom: 30rpx;">
+      <view style="font-size: 28rpx; margin-bottom: 15rpx; color: #333;">结束日期</view>
+      <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+        <view style="border: 1rpx solid #ddd; border-radius: 8rpx; padding: 20rpx; font-size: 28rpx;">
+          {{endDate || '选择日期'}}
+        </view>
+      </picker>
+    </view>
+
+    <view style="margin-bottom: 30rpx;">
+      <view style="font-size: 28rpx; margin-bottom: 15rpx; color: #333;">预算金额（可选）</view>
+      <input 
+        type="digit"
+        placeholder="例如：5000" 
+        value="{{budget}}"
+        bindinput="onBudgetInput"
+        style="border: 1rpx solid #ddd; border-radius: 8rpx; padding: 20rpx; font-size: 28rpx;"
+      />
+    </view>
+
+    <button class="btn-primary" bindtap="createTravel" style="width: 100%; margin-top: 40rpx;">
+      创建
+    </button>
+  </view>
+</view>
+

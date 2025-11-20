@@ -1,0 +1,29 @@
+<!--pages/travel/list/list.wxml-->
+<view class="container">
+  <view class="card">
+    <view class="flex-between" style="margin-bottom: 20rpx;">
+      <view style="font-size: 32rpx; font-weight: bold;">选择旅行团</view>
+      <button class="btn-primary" bindtap="createTravel" 
+              style="padding: 10rpx 20rpx; font-size: 24rpx;">+ 创建</button>
+    </view>
+  </view>
+
+  <view wx:for="{{travels}}" wx:key="travel_id" 
+        class="card"
+        bindtap="selectTravel"
+        data-travel="{{item}}">
+    <view style="font-size: 32rpx; font-weight: bold; margin-bottom: 15rpx;">{{item.name}}</view>
+    <view class="text-secondary" style="font-size: 24rpx; margin-bottom: 10rpx;">
+      {{item.destination || '未设置目的地'}}
+    </view>
+    <view class="flex-between">
+      <text class="text-secondary" style="font-size: 24rpx;">
+        {{item.start_date}} ~ {{item.end_date || '进行中'}}
+      </text>
+      <text class="text-primary" style="font-size: 24rpx;">
+        {{item.role === 'creator' ? '创建者' : '成员'}} >
+      </text>
+    </view>
+  </view>
+</view>
+
